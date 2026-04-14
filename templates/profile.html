@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== CARD ===== */
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+/* ===== AVATAR ===== */
+.profile-avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.profile-avatar img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #2563eb;
+}
+
+/* ===== INFO ===== */
+.profile-card h2 {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #0f172a;
+}
+
+.profile-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+}
+
+.profile-info:last-child {
+    border-bottom: none;
+}
+
+.profile-info b {
+    color: #0f172a;
+}
+
+.profile-info span {
+    color: #334155;
+}
+
+/* ===== ACTIONS ===== */
+.profile-actions {
+    text-align: center;
+    margin-top: 26px;
+}
+
+.profile-actions a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-actions a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+    .profile-card {
+        margin: 16px;
+        padding: 24px;
+    }
+
+    .profile-avatar img {
+        width: 90px;
+        height: 90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-card">
+
+    <!-- BACK BUTTON -->
+    <a href="/home" class="back-btn">← Back to Home</a>
+
+    <h2>My Profile</h2>
+
+    <div class="profile-avatar">
+        <img
+            src="{{ url_for('static', filename='uploads/' + (user.profile_image or 'default.png')) }}"
+            alt="Profile Image"
+        >
+    </div>
+
+    <div class="profile-info">
+        <b>Username</b>
+        <span>{{ user.username }}</span>
+    </div>
+    <div class="profile-info">
+        <b>Email</b>
+        <span>{{ user.email }}</span>
+    </div>
+
+    <div class="profile-info">
+        <b>Mobile</b>
+        <span>{{ user.mobile }}</span>
+    </div>
+
+    <div class="profile-info">
+        <b>Gender</b>
+        <span>{{ user.gender }}</span>
+    </div>
+
+    <div class="profile-actions">
+        <a href="/edit-profile">Edit Profile</a>
+    </div>
+</div>
+
+</body>
+</html>

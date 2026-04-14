@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables for easy color management */
+        :root {
+            --primary-blue: #2563eb;
+            --bg-gray: #f9fafb;
+            --border-color: #e5e7eb;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --success: #059669;
+            --danger: #dc2626;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px; /* Slightly sharper, modern corners */
+            overflow: hidden;
+        }
+
+        /* Top Header Navigation */
+        .top-bar {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .home-btn:hover { color: var(--primary-blue); }
+
+        /* Main Header Area */
+        .header-section {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .title-area h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .title-area p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Forms & Inputs */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-style {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .input-style:focus { border-color: var(--primary-blue); }
+
+        /* Buttons */
+        .btn {
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: background 0.2s;
+        }
+
+        .btn-filter {
+            background: #f3f4f6;
+            color: var(--text-dark);
+        }
+
+        .btn-filter:hover { background: #e5e7eb; }
+
+        .btn-add {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-add:hover { background: #1d4ed8; }
+
+        /* Table Design */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 12px 24px;
+            background: #f9fafb;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        
+        tr:hover { background: #fcfcfc; }
+
+        .tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .action-link {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 12px;
+        }
+
+        .edit { color: #d97706; }
+        .delete { color: var(--danger); }
+
+        /* Summary Area */
+        .summary {
+            padding: 24px;
+            background: #f9fafb;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-right: 10px;
+        }
+
+        .total-val {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Responsive Settings */
+        @media (max-width: 600px) {
+            .header-section { flex-direction: column; align-items: stretch; }
+            .controls { flex-direction: column; align-items: stretch; }
+            .summary { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="/home" class="home-btn">← Back to Home</a>
+        <span style="font-size: 0.8rem; color: var(--text-light);">Last updated: Today</span>
+    </div>
+
+    <div class="header-section">
+        <div class="title-area">
+            <h2>Your Expenses</h2>
+            <p>Managing {{expenses|length}} records</p>
+        </div>
+        
+        <div class="controls">
+            <form method="GET" style="display:flex; gap:8px;">
+                <select name="year" class="input-style">
+                    {% for year in range(2022, 2031) %}
+                    <option value="{{year}}" {% if selected_year == year|string %}selected{% endif %}>{{year}}</option>
+                    {% endfor %}
+                </select>
+                <input type="month" name="month" value="{{selected_month}}" class="input-style">
+                <button type="submit" class="btn btn-filter">Apply</button>
+                <a href="/export-expenses?month={{selected_month}}" class="btn btn-filter">
+    Export CSV
+</a>
+<a href="/export-pdf?month={{ selected_month or '' }}" class="btn btn-filter">
+    Export PDF
+</a>
+            </form>
+            <a href="/add-expenses" class="btn btn-add">+ Add Expense</a>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td style="font-weight: 500;">{{expense.title}}</td>
+                    <td><span class="tag">{{expense.category}}</span></td>
+                    <td style="color: var(--text-light);">{{expense.date}}</td>
+                    <td style="font-weight: 600;">₹ {{expense.amount}}</td>
+                    <td>
+                        <a href="/edit-expense/{{expense.id}}" class="action-link edit">Edit</a>
+                        <a href="/delete-expense/{{expense.id}}" class="action-link delete">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="summary">
+        <span class="total-label">Total Amount:</span>
+        <span class="total-val">₹ {{total_amount}}</span>
+    </div>
+</div>
+
+</body>
+</html>

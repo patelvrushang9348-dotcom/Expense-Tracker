@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f9fafb;
+    color: #111827;
+}
+
+/* ===== NAVBAR ===== */
+.admin-navbar {
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* LEFT */
+.admin-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 29px;
+}
+
+.admin-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* CENTER LINKS */
+.admin-links {
+    display: flex;
+    gap: 24px;
+    margin-left: 40px;
+}
+
+.admin-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    position: relative;
+}
+
+.admin-links a:hover {
+    color: #2563eb;
+}
+
+/* RIGHT */
+.admin-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logout-btn {
+    font-size: 14px;
+    font-weight: 500;
+    color: #dc2626;
+    text-decoration: none;
+}
+
+/* MENU BUTTON (MOBILE) */
+.menu-btn {
+    display: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ===== MOBILE MENU ===== */
+@media (max-width: 768px) {
+
+    .admin-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #e5e7eb;
+        display: none;
+    }
+
+    .admin-links.show {
+        display: flex;
+    }
+
+    .admin-links a {
+        padding: 12px 20px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .menu-btn {
+        display: block;
+        margin-left: auto;
+    }
+
+    .admin-right {
+        display: none;
+    }
+}
+
+/* ===== CONTENT ===== */
+.admin-content {
+    padding: 28px;
+}
+</style>
+
+<script>
+function toggleMenu() {
+    document.getElementById("adminLinks").classList.toggle("show");
+}
+</script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="admin-navbar">
+
+    <div class="admin-left">
+        <div class="admin-logo">🛡️</div>
+        <div class="admin-title">Admin</div>
+    </div>
+
+    <div class="admin-links" id="adminLinks">
+        <a href="/admin">Dashboard</a>
+        <a href="/users">Users</a>
+        <a href="/home">Go to Site</a>
+    </div>
+
+    <div class="admin-right">
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="admin-content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

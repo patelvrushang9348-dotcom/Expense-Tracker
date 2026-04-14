@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ===== PAGE ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== CARD ===== */
+.edit-card {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    animation: slideFade 0.5s ease;
+    position: relative;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes slideFade {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+/* ===== TITLE ===== */
+.edit-card h2 {
+    text-align: center;
+    margin-bottom: 26px;
+    color: #0f172a;
+}
+
+/* ===== FORM ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* ===== BUTTON ===== */
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #16a34a, #15803d);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(22,163,74,0.35);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+    .edit-card {
+        margin: 16px;
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="edit-card">
+
+    <!-- BACK BUTTON -->
+    <a href="/home" class="back-btn">← Back to Home</a>
+
+    <h2>Edit Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" value="{{ user.username }}" required>
+
+        <div class="form-group">
+            <label>Mobile</label>
+            <input type="text" name="mobile" value="{{ user.mobile }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="Male" {{ 'selected' if user.gender == 'Male' else '' }}>Male</option>
+                <option value="Female" {{ 'selected' if user.gender == 'Female' else '' }}>Female</option>
+                <option value="Other" {{ 'selected' if user.gender == 'Other' else '' }}>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Profile Image</label>
+            <input type="file" name="profile_image" accept=".png,.jpg,.jpeg">
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Changes
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

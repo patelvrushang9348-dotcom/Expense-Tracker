@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Expense Tracker</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    
+}
+
+body {
+
+    min-height: 100vh;
+
+    /* background: linear-gradient(to bottom, #8ea2c8, #1e2b4f); */
+
+    background-repeat: no-repeat;
+
+    background-size: cover;
+
+    background-attachment: fixed;
+
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+    height: 64px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: sticky;
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 100;
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-btn {
+    font-size: 22px;
+    cursor: pointer;
+    color: #0f172a;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: -0.5px;
+}
+
+/* ===== NAV LINKS ===== */
+.top-nav {
+    display: flex;
+    gap: 26px;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #2563eb;
+    transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+    color: #2563eb;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ===== PROFILE IMAGE ===== */
+.top-right img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2563eb;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.top-right img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 4px 14px rgba(37,99,235,0.45);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 100%;
+    background: linear-gradient(180deg, #020617, #0f172a);
+    color: white;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.show {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    padding: 24px;
+    font-size: 18px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding: 18px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5f5;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar-menu a:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateX(6px);
+}
+
+.sidebar-footer {
+    padding: 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.logout-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    background: linear-gradient(90deg, #dc2626, #b91c1c);
+    border-radius: 12px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logout-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(220,38,38,0.45);
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 150;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ===== CONTENT ===== */
+.content {
+    padding: 32px;
+    animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .top-nav {
+        display: block;
+    }
+
+    .content {
+        padding: 20px;
+    }
+}
+</style>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("show");
+    document.getElementById("overlay").classList.toggle("show");
+}
+</script>
+</head>
+
+<body>
+
+{% if session.get("user") %}
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">Menu</div>
+
+    <div class="sidebar-menu">
+        <a href="/profile">👤 Profile</a>
+        <!-- <a href="/settings">⚙️ Settings</a>
+        <a href="/help">❓ Help</a> -->
+        <a href="/delete">🗑️ Delete Account</a>
+
+        {% if session.get("role") == "admin" %}
+            <a href="/admin">🛡️ Admin Panel</a>
+        {% endif %}
+    </div>
+
+    <div class="sidebar-footer">
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="topbar">
+    <div class="top-left">
+        <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+        <span class="brand">Expense Tracker</span>
+    </div>
+
+    <div class="top-nav">
+        <a class="nav-link" href="/home">Home</a>
+        <a class="nav-link" href="/aboutus">About</a>
+        <a class="nav-link" href="/contact">Contact</a>
+    </div>
+
+    <div class="top-right">
+        
+        <a href="/profile">
+            <img
+                src="{{ url_for('static', filename='uploads/' + (profile_image if profile_image is defined else 'default.png')) }}"
+                alt="Profile"
+            >
+        </a>
+    </div>
+</div>
+
+{% endif %}
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
